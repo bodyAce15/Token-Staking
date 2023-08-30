@@ -66,7 +66,7 @@ impl<'info> ClaimAll<'info> {
             if reward_pool.is_empty() {
                 continue;
             }
-            // indexes for the relevant remaining accountså
+            // indexes for the relevant remaining accounts
             let reward_vault_account_index = remaining_accounts_index * 2;
             let owner_account_index = reward_vault_account_index + 1;
 
@@ -83,6 +83,10 @@ impl<'info> ClaimAll<'info> {
                 .unwrap()
                 .try_into()
                 .map_err(|_| ErrorCode::PrecisionMath)?;
+
+            if total_claimable == 0 {
+                continue;
+            }
 
             let reward_vault_info = &remaining_accounts[reward_vault_account_index];
             let owner_reward_account_info = &remaining_accounts[owner_account_index];
