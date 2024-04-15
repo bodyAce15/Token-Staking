@@ -97,6 +97,7 @@ describe("escape hatch withdrawals", () => {
         new anchor.web3.Transaction().add(ix),
         [depositor1]
       );
+      assert.ok(false);
     } catch (err) {
       assertParsedErrorStaking(err, "Stake is still locked");
       return;
@@ -148,6 +149,7 @@ describe("escape hatch withdrawals", () => {
         new anchor.web3.Transaction().add(escapeIx),
         [badUser]
       );
+      assert.ok(false);
     } catch (err) {
       assertParsedErrorStaking(err, "Invalid StakePool authority");
       return;
